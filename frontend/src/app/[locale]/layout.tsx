@@ -78,7 +78,7 @@ const businessSchema = {
     "Automatización con n8n",
     "Automatización Inteligente",
     "Empresa de Inteligencia artificial",
-    "Formación IA para PYMES",
+    "Formación IA para PYMEs y cooperativas",
     "Inteligencia artificial para empresas",
     "Inteligencia artificial Sevilla"
   ],

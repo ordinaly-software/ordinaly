@@ -36,7 +36,7 @@
     },
     "hero": {
       "titleLine1": "Automatización",
-      "titleLine2": "para Pymes",
+      "titleLine2": "para Pymes y Cooperativas",
       "subtitle": "Desarrollamos e implantamos flujos de trabajo automatizados con inteligencia artificial",
       "description1": "Estas herramientas te ayudarán a reducir las actividades manuales y repetitivas mientras tus ventas se aceleran. También impartimos formación profesional para empresas de la mano de ingenieros especializados en software e IA.",
       "trust1": "Para contables, administradores, inmobiliarias, y más",
@@ -2042,7 +2042,7 @@
     },
     "about": {
       "whatQuestion": "¿Qué es Ordinaly?",
-      "whatAnswer": "Ordinaly Software S.L. es una <link>consultoría tecnológica</link> sevillana de automatización empresarial con IA que diseña, desarrolla y despliega workflows de automatización de procesos para pymes. Además desarrollamos software a medida como CRMs, ERPs, aplicaciones web y chatbots, y ofrecemos formación profesional para empresas en herramientas de software.",
+      "whatAnswer": "Ordinaly Software S.L. es una <link>consultoría tecnológica</link> sevillana de automatización empresarial con IA que diseña, desarrolla y despliega workflows de automatización de procesos para pymes y cooperativas. Además desarrollamos software a medida como CRMs, ERPs, aplicaciones web y chatbots, y ofrecemos formación profesional para empresas en herramientas de software.",
       "goalQuestion": "¿Qué queremos conseguir?",
       "goalAnswer": "En nuestra empresa tenemos la misión de potenciar el trabajo de las personas con las nuevas tecnologías, en ningún lugar sustituirlas. Queremos que las empresas, al utilizar nuestras automatizaciones, tengan tiempo para centrarse en la creatividad, las decisiones y las relaciones sociales; aquello que una máquina no debe hacer. Queremos que nuestros clientes se sientan cómodos y seguros con nuestros sistemas, por ello damos importancia a la transparencia y la trazabilidad de estos para cualquier empresa."
     },
@@ -3207,7 +3207,7 @@
         ]
       },
       "training": {
-        "body": "El verdadero éxito de la transformación digital radica en la adopción del equipo humano. Por ello, nuestra consultora tecnológica en Sevilla complementa el desarrollo técnico con talleres prácticos y cursos de formación (tanto online como presenciales) enfocados en n8n, inteligencia artificial generativa y herramientas de productividad para PYMEs.",
+        "body": "El verdadero éxito de la transformación digital radica en la adopción del equipo humano. Por ello, nuestra consultora tecnológica en Sevilla complementa el desarrollo técnico con talleres prácticos y cursos de formación (tanto online como presenciales) enfocados en n8n, inteligencia artificial generativa y herramientas de productividad para PYMEs y cooperativas.",
         "ctaLabel": "Ver formación disponible",
         "href": "/formacion"
       },

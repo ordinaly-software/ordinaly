@@ -1,6 +1,6 @@
 # Ordinaly Software
 
-> Empresa de Software especializada en automatización empresarial con inteligencia Artificial, consultoría de IA y automatización inteligente en Sevilla. Especialistas en optimización de procesos para PYMES.
+> Empresa de Software especializada en automatización empresarial con inteligencia Artificial, consultoría de IA y automatización inteligente en Sevilla. Especialistas en optimización de procesos para PYMEs y cooperativas.
 
 Ordinaly Software S.L. ayuda a empresas a implementar inteligencia artificial práctica: desde agentes autónomos hasta la automatización de flujos de trabajo complejos.
 
@@ -19,7 +19,7 @@ Ordinaly Software S.L. ayuda a empresas a implementar inteligencia artificial pr
 - [Automatización con n8n](https://ordinaly.ai/automatizaciones-personalizadas-empresas-n8n): Especialistas en flujos de trabajo complejos usando n8n.
 - [Implantación de Odoo](https://ordinaly.ai/implantacion-odoo): Implantación y actualización de Odoo 20 para empresas y pymes.
 - [Desarrollo de PWA](https://ordinaly.ai/desarrollo-de-app-webs): Aplicaciones web multiplataforma dinámicas, rápidas y escalables.
-- [Formación IA para PYMES](https://ordinaly.ai/formacion): Capacitación práctica para equipos en Sevilla y remoto.
+- [Formación IA para PYMEs y cooperativas](https://ordinaly.ai/formacion): Capacitación práctica para equipos en Sevilla y remoto.
 
 ## Información Corporativa y Local
 - [Contacto](https://ordinaly.ai/contacto): Formulario y atención directa.
