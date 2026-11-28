@@ -69,7 +69,7 @@ export default function OdooCampaign() {
 
           <a
             href="#formulario"
-            className="mt-10 px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+            className="mt-10 px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
             style={{ backgroundColor: "var(--swatch--clay-fill)" }}
           >
             {content.heroCtaLabel}
@@ -146,7 +146,7 @@ export default function OdooCampaign() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#formulario"
-                  className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+                  className="px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
                   style={{ backgroundColor: "var(--swatch--clay-fill)" }}
                 >
                   {pricingTable.ctaLabel}

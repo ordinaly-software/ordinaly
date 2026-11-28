@@ -89,7 +89,7 @@ export default function OAuthCallbackPage() {
           <button
             type="button"
             onClick={() => router.push("/auth/signin")}
-            className="rounded-lg bg-cobalt px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-cobalt-dark"
+            className="rounded-full bg-cobalt px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-cobalt-dark"
           >
             {t("actions.goToSignIn")}
           </button>
@@ -97,7 +97,7 @@ export default function OAuthCallbackPage() {
             <button
               type="button"
               onClick={() => router.push("/reset-password")}
-              className="rounded-lg border border-cobalt px-4 py-2 text-sm font-medium text-cobalt transition-colors hover:bg-cobalt/10"
+              className="rounded-full border border-cobalt px-4 py-2 text-sm font-medium text-cobalt transition-colors hover:bg-cobalt/10"
             >
               {t("actions.forgotPassword")}
             </button>
@@ -105,7 +105,7 @@ export default function OAuthCallbackPage() {
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
+            className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
           >
             {t("actions.goHome")}
           </button>

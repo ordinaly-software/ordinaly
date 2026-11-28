@@ -148,7 +148,7 @@ export default function AutomatizacionInformes() {
 
           <a
             href="#formulario"
-            className="mt-10 px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+            className="mt-10 px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
             style={{ backgroundColor: "var(--swatch--clay-fill)" }}
           >
             {content.heroCtaLabel}

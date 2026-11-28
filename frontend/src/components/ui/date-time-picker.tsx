@@ -188,7 +188,7 @@ export function DatePicker({ value, onChange, id, required, disabled, placeholde
                 type="button"
                 aria-label={t("previousMonth")}
                 onClick={() => setView((v) => new Date(v.getFullYear(), v.getMonth() - 1, 1))}
-                className="rounded-xl p-2 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
+                className="rounded-full p-2 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -197,7 +197,7 @@ export function DatePicker({ value, onChange, id, required, disabled, placeholde
                 type="button"
                 aria-label={t("nextMonth")}
                 onClick={() => setView((v) => new Date(v.getFullYear(), v.getMonth() + 1, 1))}
-                className="rounded-xl p-2 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
+                className="rounded-full p-2 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -246,7 +246,7 @@ export function DatePicker({ value, onChange, id, required, disabled, placeholde
                     onChange("");
                     close();
                   }}
-                  className="rounded-xl px-2 py-1 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
+                  className="rounded-full px-2 py-1 text-slate-medium hover:bg-orange-50 hover:text-slate-dark dark:text-cloud-medium dark:hover:bg-orange-900/20 dark:hover:text-white"
                 >
                   {t("clear")}
                 </button>
@@ -257,7 +257,7 @@ export function DatePicker({ value, onChange, id, required, disabled, placeholde
                   onChange(todayValue);
                   close();
                 }}
-                className="rounded-xl px-2 py-1 font-medium text-orange-600 hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-orange-900/20"
+                className="rounded-full px-2 py-1 font-medium text-orange-600 hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-orange-900/20"
               >
                 {t("today")}
               </button>

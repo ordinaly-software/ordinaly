@@ -256,7 +256,7 @@ const CourseEditModal: React.FC<CourseEditModalProps> = ({
                 variant="outline"
                 disabled={!formData.title?.trim() || !!formData.slug?.trim()}
                 onClick={() => setFormData(prev => ({...prev, slug: slugifyTitle(prev.title ?? "")}))}
-                className="h-12 shrink-0 gap-2 rounded-xl active:scale-[0.97] transition-transform motion-reduce:transition-none"
+                className="h-12 shrink-0 gap-2 rounded-full active:scale-[0.97] transition-transform motion-reduce:transition-none"
               >
                 <Wand2 className="h-4 w-4" />
                 {t("form.generateSlug")}

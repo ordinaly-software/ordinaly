@@ -92,7 +92,7 @@ export default function ImplantacionOdoo() {
 
           <a
             href="#formulario"
-            className="mt-10 px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+            className="mt-10 px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
             style={{ backgroundColor: "var(--swatch--clay-fill)" }}
           >
             {content.heroCtaLabel}
@@ -343,14 +343,14 @@ export default function ImplantacionOdoo() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#formulario"
-                  className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+                  className="px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
                   style={{ backgroundColor: "var(--swatch--clay-fill)" }}
                 >
                   {pricingTable.ctaLabel}
                 </a>
                 <a
                   href="#formulario"
-                  className="px-8 py-4 rounded-xl font-semibold border border-neutral-300 text-neutral-900 transition hover:scale-105 dark:border-neutral-600 dark:text-white"
+                  className="px-8 py-4 rounded-full font-semibold border border-neutral-300 text-neutral-900 transition hover:scale-105 dark:border-neutral-600 dark:text-white"
                 >
                   {content.verifactu.ctaLabel}
                 </a>

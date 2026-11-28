@@ -206,7 +206,7 @@ export default function AutomatizacionesCampaign() {
             <p className="mt-6 text-lg text-white/70 max-w-xl">{content.subtitle}</p>
             <a
               href="#formulario"
-              className="mt-10 inline-flex rounded-xl bg-clay-fill dark:bg-clay-fill px-8 py-4 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
+              className="mt-10 inline-flex rounded-full bg-clay-fill dark:bg-clay-fill px-8 py-4 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
             >
               {content.heroCtaLabel}
             </a>
