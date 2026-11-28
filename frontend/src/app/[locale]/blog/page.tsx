@@ -25,7 +25,7 @@ export async function generateMetadata({
     locale: "es",
     path: "/blog",
     title: "Blog de automatización e IA para empresas",
-    description: "Ideas, guías y casos prácticos sobre automatización con IA, n8n y transformación digital para PYMES, publicados por el equipo de Ordinaly.",
+    description: "Ideas, guías y casos prácticos sobre automatización con IA, n8n y transformación digital para PYMEs y cooperativas, publicados por el equipo de Ordinaly.",
     image: "/static/backgrounds/blog_background.webp",
     alternateLocales: ["es"],
   });

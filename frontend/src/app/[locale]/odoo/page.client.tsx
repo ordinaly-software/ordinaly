@@ -50,9 +50,10 @@ export default function OdooCampaign() {
 
       {/* HERO */}
       <section id="inicio" className="scroll-mt-24 relative w-full overflow-x-clip pt-20 pb-14 md:pt-24 md:pb-20 px-6 bg-white dark:bg-neutral-900 transition-colors">
-        <div className="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto">
-          <div className="flex items-center justify-center gap-3 md:gap-8">
-            <h1 className="text-balance text-neutral-900 dark:text-white text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="flex items-center justify-center gap-3 md:gap-6 lg:justify-start">
+            <h1 className="text-balance text-neutral-900 dark:text-white text-4xl md:text-5xl font-bold leading-tight lg:max-w-80">
               <RichText text={content.heroTitle ?? content.title} className="hl-hero" />
             </h1>
             <Image
@@ -60,7 +61,7 @@ export default function OdooCampaign() {
               alt={content.heroBadgeAlt}
               width={144}
               height={144}
-              className="h-20 w-20 shrink-0 md:h-28 md:w-28 lg:h-32 lg:w-32 object-contain"
+              className="h-20 w-20 shrink-0 md:h-28 md:w-28 object-contain"
             />
           </div>
 
@@ -68,35 +69,25 @@ export default function OdooCampaign() {
 
           <a
             href="#formulario"
-            className="mt-10 px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+            className="mt-10 px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
             style={{ backgroundColor: "var(--swatch--clay-fill)" }}
           >
             {content.heroCtaLabel}
           </a>
-        </div>
-      </section>
+          </div>
 
-      {/* HERO IMAGE */}
-      <section className="px-6 pt-10 pb-0 md:pt-14 md:pb-0 bg-neutral-100 dark:bg-neutral-800 transition-colors">
-        <div className="relative mx-auto max-w-5xl aspect-[1760/705] overflow-hidden rounded-2xl">
-          <Image
-            src="/static/implantacion-odoo/implantacion_odoo_sin_texto.webp"
-            alt={content.title}
-            width={1760}
-            height={705}
-            sizes="(min-width: 1024px) 1024px, 100vw"
-            className="size-full object-cover object-center"
-            priority
-          />
+          <div className="relative w-full aspect-[1760/705] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
+            <Image
+              src="/static/implantacion-odoo/implantacion_odoo_sin_texto.webp"
+              alt={content.title}
+              width={1760}
+              height={705}
+              sizes="100vw"
+              className="size-full object-cover object-center"
+              priority
+            />
+          </div>
         </div>
-      </section>
-
-      {/* INFO CARDS */}
-      <section id="beneficios" className="scroll-mt-24 py-20 md:py-28 px-4 md:px-8 xl:px-12 bg-neutral-50 dark:bg-neutral-800 transition-colors">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-neutral-900 dark:text-white">
-          {content.sectionTitles?.infocardsTitle}
-        </h2>
-        <InfoCardCarousel items={infocards} className="max-w-[1600px] mx-auto" />
       </section>
 
       {/* VERIFACTU + PRICING */}
@@ -155,7 +146,7 @@ export default function OdooCampaign() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#formulario"
-                  className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg transition hover:scale-105"
+                  className="px-8 py-4 rounded-full font-semibold text-white shadow-lg transition hover:scale-105"
                   style={{ backgroundColor: "var(--swatch--clay-fill)" }}
                 >
                   {pricingTable.ctaLabel}
@@ -190,6 +181,14 @@ export default function OdooCampaign() {
           />
         </div>
       )}
+
+      {/* INFO CARDS */}
+      <section id="beneficios" className="scroll-mt-24 py-20 md:py-28 px-4 md:px-8 xl:px-12 bg-white dark:bg-neutral-900 transition-colors">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-neutral-900 dark:text-white">
+          {content.sectionTitles?.infocardsTitle}
+        </h2>
+        <InfoCardCarousel items={infocards} className="max-w-[1600px] mx-auto" />
+      </section>
 
       {/* FORM */}
       <section id="formulario">

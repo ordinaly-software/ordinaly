@@ -144,7 +144,7 @@ const ServicesPage = () => {
     <div className="min-h-screen bg-[--color-bg-primary] dark:bg-[--color-bg-inverted] text-slate-medium dark:text-cloud-medium transition-colors duration-300">
       <div
         ref={pillBarRef}
-        className="fixed inset-x-0 z-40 bg-[--color-bg-primary] dark:bg-[--color-bg-inverted]"
+        className="fixed inset-x-0 z-40 border-b border-[--color-border-subtle] shadow-[0_18px_45px_-40px_rgba(15,23,42,0.5)] dark:border-[--color-border-strong] dark:shadow-[0_18px_45px_-36px_rgba(0,0,0,0.7)] glass-strong !border-x-0 !border-t-0 !rounded-none"
         style={{ top: navHeight }}
       >
         <div className="relative">

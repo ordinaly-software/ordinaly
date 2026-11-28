@@ -305,7 +305,7 @@ export default function AgenteDeLlamadasIA() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#formulario"
-              className="rounded-xl bg-clay-fill dark:bg-clay-fill px-8 py-4 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
+              className="rounded-full bg-clay-fill dark:bg-clay-fill px-8 py-4 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
             >
               {content.heroCtaLabel}
             </a>

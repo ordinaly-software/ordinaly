@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, X, User, LogOut, LogIn, Settings, ChevronDown, BookOpen, MessageCircle } from "lucide-react";
+import { User, LogOut, LogIn, Settings, ChevronDown, BookOpen, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslations, useLocale } from "next-intl";
 import LogoutModal from "@/components/ui/logout-modal";
@@ -482,10 +482,14 @@ const Navbar = () => {
       <nav
         ref={navRef}
         aria-label={tCommon("mainNavigation")}
-        className="fixed top-0 left-0 z-[45] w-full border-b border-[--color-border-subtle] shadow-[0_18px_45px_-40px_rgba(15,23,42,0.5)] dark:border-[--color-border-strong] dark:shadow-[0_18px_45px_-36px_rgba(0,0,0,0.7)] bg-[#f5f5f7] dark:bg-[#0f1012] backdrop-blur-xl"
+        className={cn(
+          "fixed top-0 left-0 z-[45] w-full border-b border-[--color-border-subtle] shadow-[0_18px_45px_-40px_rgba(15,23,42,0.5)] dark:border-[--color-border-strong] dark:shadow-[0_18px_45px_-36px_rgba(0,0,0,0.7)] glass-strong !border-x-0 !border-t-0 !rounded-none",
+          // /servicios hangs a pill bar flush below: drop the seam so both read as one surface.
+          pathname.endsWith("/servicios") && "!border-b-0 !shadow-none",
+        )}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-1.5 sm:py-2 lg:py-2.5 min-h-[44px] sm:min-h-[52px] gap-4 lg:gap-6">
+          <div className="flex items-center justify-between h-[52px] sm:h-[60px] lg:h-16 gap-4 lg:gap-6">
             <Link href="/" className="flex items-center flex-shrink-0 min-w-0 group">
               <div className="mr-2 sm:mr-3 flex-shrink-0">
                 <Image
@@ -622,11 +626,24 @@ const Navbar = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsMenuOpen((prev) => !prev)}
-                className="xl:hidden text-slate-medium dark:text-cloud-medium h-10 w-10 sm:h-11 sm:w-11 transition-all duration-200"
+                className="xl:hidden text-slate-medium dark:text-cloud-medium h-10 w-10 sm:h-11 sm:w-11 rounded-full transition duration-100 ease-out active:scale-95"
                 aria-label={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
                 aria-expanded={isMenuOpen}
               >
-                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {/* Two hairlines that morph into the X; a CSS transition retargets mid-flight if tapped again. */}
+                <span aria-hidden="true" className="relative block h-5 w-5">
+                  {[isMenuOpen ? "rotate-45" : "-translate-y-[3.5px]", isMenuOpen ? "-rotate-45" : "translate-y-[3.5px]"].map(
+                    (position, i) => (
+                      <span
+                        key={i}
+                        className={cn(
+                          "absolute left-0 top-1/2 -mt-[0.75px] h-[1.5px] w-full rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+                          position,
+                        )}
+                      />
+                    ),
+                  )}
+                </span>
               </Button>
             </div>
           </div>
@@ -835,8 +852,8 @@ const Navbar = () => {
         )}
       </nav>
 
-      {/* Matches the fixed nav's height (min-h + vertical padding + 1px border) so no body background peeks through. */}
-      <div className="h-[57px] sm:h-[69px] lg:h-[73px]" aria-hidden="true" />
+      {/* Matches the fixed nav's height (row height + 1px border) so no body background peeks through. */}
+      <div className="h-[53px] sm:h-[61px] lg:h-[65px]" aria-hidden="true" />
 
       <LogoutModal isOpen={showLogoutModal} onClose={() => setShowLogoutModal(false)} onConfirm={handleSignOut} />
     </>

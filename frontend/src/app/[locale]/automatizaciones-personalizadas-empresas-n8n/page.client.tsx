@@ -263,7 +263,7 @@ export default function AutomatizacionesPersonalizadasN8nPage() {
             <div className="mt-10 grid sm:grid-cols-3 gap-2.5 max-w-2xl">
               <a
                 href="#formulario"
-                className="flex flex-col items-start justify-center gap-1 rounded-xl bg-clay-fill dark:bg-clay-fill px-4 py-3.5 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
+                className="flex flex-col items-start justify-center gap-1 rounded-full bg-clay-fill dark:bg-clay-fill px-7 py-3.5 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
               >
                 <span className="text-sm">{content.heroCtaLabel}</span>
               </a>
@@ -272,7 +272,7 @@ export default function AutomatizacionesPersonalizadasN8nPage() {
                 href={content.secondaryCtaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-start justify-center gap-1.5 rounded-xl px-4 py-3.5 font-semibold border border-white/15 text-white/80 hover:text-white hover:border-white/40 transition hover:scale-[1.03]"
+                className="flex flex-col items-start justify-center gap-1.5 rounded-full px-7 py-3.5 font-semibold border border-white/15 text-white/80 hover:text-white hover:border-white/40 transition hover:scale-[1.03]"
               >
                 <IconWhatsApp size={18} />
                 <span className="text-sm">{content.secondaryCtaLabel}</span>
@@ -280,7 +280,7 @@ export default function AutomatizacionesPersonalizadasN8nPage() {
 
               <Link
                 href="/blog?category=automatizacion"
-                className="flex flex-col items-start justify-center gap-1.5 rounded-xl px-4 py-3.5 font-semibold bg-white text-neutral-900 shadow-lg transition hover:scale-[1.03] hover:bg-neutral-100"
+                className="flex flex-col items-start justify-center gap-1.5 rounded-full px-7 py-3.5 font-semibold bg-white text-neutral-900 shadow-lg transition hover:scale-[1.03] hover:bg-neutral-100"
               >
                 <IconN8n size={18} />
                 <span className="flex items-center gap-1 text-sm">

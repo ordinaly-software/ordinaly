@@ -16,7 +16,7 @@ export async function generateMetadata({
     locale,
     path: "/",
     title: isEs
-      ? "Automatización empresarial con IA para PYMES"
+      ? "Automatización empresarial con IA para PYMEs y cooperativas"
       : "Enterprise AI automation for SMEs",
     description: isEs
       ? "Consultora de software en Sevilla especializada en automatización empresarial con IA. Implantamos soluciones a medida para tu PYME en 2-4 semanas."
@@ -28,7 +28,7 @@ export async function generateMetadata({
     // Absolute: skip the "| Ordinaly" template so the brand and the main keywords lead the title.
     title: {
       absolute: isEs
-        ? "Ordinaly Software | Automatización empresarial con IA para PYMES"
+        ? "Ordinaly Software | Automatización empresarial con IA para PYMEs y cooperativas"
         : "Ordinaly Software | AI Business Automation for SMEs",
     },
     keywords: isEs

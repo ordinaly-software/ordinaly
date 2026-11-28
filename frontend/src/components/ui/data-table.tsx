@@ -125,7 +125,7 @@ export function DataTable<T>({
           <button
             type="button"
             onClick={() => setSortAsc((asc) => !asc)}
-            className="h-10 w-10 flex-shrink-0 rounded-xl border border-gray-300 text-sm text-slate-dark dark:border-gray-600 dark:text-white"
+            className="h-10 w-10 flex-shrink-0 rounded-full border border-gray-300 text-sm text-slate-dark dark:border-gray-600 dark:text-white"
             aria-label={sortAsc ? "▲" : "▼"}
           >
             {sortAsc ? "▲" : "▼"}
