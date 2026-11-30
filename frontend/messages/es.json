@@ -308,7 +308,7 @@
     "analyticsExamples": "Google Analytics, Microsoft Clarity, métricas de rendimiento",
     "marketing": "Cookies de marketing",
     "marketingDescription": "Permiten mostrar anuncios más relevantes basados en tus intereses",
-    "marketingExamples": "Publicidad personalizada, seguimiento de campañas",
+    "marketingExamples": "Google Ads (medición de conversiones), seguimiento de campañas",
     "back": "Volver",
     "save": "Guardar preferencias",
     "footer": "Para más información, consulta nuestra ",
@@ -996,11 +996,13 @@
           "bullet4": "Google Maps y YouTube, para mostrar mapas y vídeos incrustados (solo si aceptas el contenido de terceros)",
           "bullet5": "Netlify, para el alojamiento del sitio web",
           "bullet6": "Hostinger, para el alojamiento del servidor, la base de datos y los archivos del servicio",
-          "bullet7": "Servicio de envío de correo electrónico del propio sitio, para los mensajes del servicio (verificación de cuenta, avisos)"
+          "bullet7": "Servicio de envío de correo electrónico del propio sitio, para los mensajes del servicio (verificación de cuenta, avisos)",
+          "bullet8": "Google Ads, para medir las conversiones de nuestras campañas publicitarias (las cookies publicitarias solo se instalan si aceptas las de marketing)",
+          "bullet9": "Sanity, para gestionar el contenido del blog. Algunos vídeos e imágenes de los artículos se sirven desde su red de distribución (CDN), que recibe tu dirección IP al cargarlos"
         },
         "internationalTransfers": {
           "title": "TRANSFERENCIAS INTERNACIONALES",
-          "p1": "Algunos de estos proveedores, como Google, Stripe o Netlify, pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
+          "p1": "Algunos de estos proveedores, como Google, Stripe, Netlify o Sanity, pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
         },
         "dataRetention": {
           "title": "CONSERVACIÓN DE LOS DATOS",
@@ -1050,7 +1052,7 @@
           "bullet2": "Seguridad: Google reCAPTCHA protege los formularios frente a spam. Solo se carga cuando empiezas a rellenar un formulario.",
           "bullet3": "Analíticas: estadísticas de uso con Google Analytics y Microsoft Clarity (mapas de calor y grabaciones de sesión, con los campos de texto enmascarados). Solo se activan si las aceptas.",
           "bullet4": "Contenido de terceros: mapas de Google y vídeos de YouTube incrustados. Solo se cargan si los aceptas.",
-          "bullet5": "Marketing: señales de publicidad y medición de campañas de Google Analytics. Solo se activan si las aceptas."
+          "bullet5": "Marketing: medición de conversiones de Google Ads y señales de publicidad de Google Analytics. Solo se activan si las aceptas."
         },
         "cookiesList": {
           "title": "LISTADO DE COOKIES UTILIZADAS",
@@ -1061,7 +1063,8 @@
           "bullet4": "_ga_XXXXXXXXXX (Analítica): mantiene el estado de la sesión en Google Analytics 4. Duración: 2 años. Proveedor: Google. Solo con consentimiento",
           "bullet5": "Cookies de YouTube y Google Maps (Contenido de terceros): las establece Google al cargar el vídeo o el mapa, y su nombre y duración dependen de Google. Solo con consentimiento",
           "bullet6": "_clck (Analítica): identifica al usuario de forma única en Microsoft Clarity. Duración: 1 año. Proveedor: Microsoft. Solo con consentimiento",
-          "bullet7": "_clsk (Analítica): agrupa las páginas vistas en una misma sesión de Microsoft Clarity. Duración: 1 día. Proveedor: Microsoft. Solo con consentimiento"
+          "bullet7": "_clsk (Analítica): agrupa las páginas vistas en una misma sesión de Microsoft Clarity. Duración: 1 día. Proveedor: Microsoft. Solo con consentimiento",
+          "bullet8": "_gcl_au (Marketing): Google Ads, atribuye las conversiones a las campañas publicitarias. Duración: 3 meses. Proveedor: Google. Solo con consentimiento"
         },
         "localStorage": {
           "title": "ALMACENAMIENTO LOCAL DEL NAVEGADOR (LocalStorage)",
@@ -1083,7 +1086,7 @@
         },
         "internationalTransfer": {
           "title": "TRANSFERENCIA INTERNACIONAL DE DATOS",
-          "p1": "Algunos servicios de Google (Analytics, reCAPTCHA, Maps y YouTube) pueden implicar la transferencia de datos a servidores fuera del Espacio Económico Europeo (por ejemplo, EE. UU.). Estas transferencias se amparan en las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
+          "p1": "Algunos servicios de Google (Analytics, Ads, reCAPTCHA, Maps y YouTube) pueden implicar la transferencia de datos a servidores fuera del Espacio Económico Europeo (por ejemplo, EE. UU.). Estas transferencias se amparan en las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
         },
         "policyModification": {
           "title": "MODIFICACIÓN DE LA POLÍTICA DE COOKIES",
