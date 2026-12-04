@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCookiePreferences } from "@/hooks/useCookiePreferences";
 import { allowsThirdParty, openCookieSettings } from "@/utils/cookie-manager";
@@ -47,12 +48,13 @@ export default function YoutubeEmbed({
           />
         ) : (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            {/* next/image proxies the thumbnail, so the visitor never contacts YouTube before consenting */}
+            <Image
               src={getYoutubeThumbnail(data)}
               alt=""
-              loading="lazy"
-              className="absolute inset-0 size-full object-cover"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-black/20" />
             <button

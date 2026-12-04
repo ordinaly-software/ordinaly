@@ -347,7 +347,7 @@ const ProfileInfoTab: React.FC<ProfileInfoTabProps> = ({
                 <div className="flex items-center gap-2 text-sm font-medium text-slate-dark dark:text-ivory-light">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    src="/static/icons/google.svg"
                     className="h-4 w-4"
                     alt=""
                   />

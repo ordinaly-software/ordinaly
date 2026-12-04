@@ -308,7 +308,7 @@
     "analyticsExamples": "Google Analytics, Microsoft Clarity, performance metrics",
     "marketing": "Marketing cookies",
     "marketingDescription": "Allow us to show you more relevant ads based on your interests.",
-    "marketingExamples": "Personalized advertising, campaign tracking",
+    "marketingExamples": "Google Ads (conversion measurement), campaign tracking",
     "back": "Back",
     "save": "Save preferences",
     "footer": "For more information, see our ",
@@ -996,11 +996,13 @@
           "bullet4": "Google Maps and YouTube, to display embedded maps and videos (only if you accept third-party content)",
           "bullet5": "Netlify, for website hosting",
           "bullet6": "Hostinger, for hosting the server, the database and the service files",
-          "bullet7": "The site’s own email delivery service, for service messages (account verification, notices)"
+          "bullet7": "The site’s own email delivery service, for service messages (account verification, notices)",
+          "bullet8": "Google Ads, to measure conversions from our advertising campaigns (advertising cookies are only set if you accept marketing cookies)",
+          "bullet9": "Sanity, to manage the blog content. Some videos and images in the articles are served from its content delivery network (CDN), which receives your IP address when they load"
         },
         "internationalTransfers": {
           "title": "INTERNATIONAL TRANSFERS",
-          "p1": "Some of these providers, such as Google, Stripe or Netlify, may process data outside the European Economic Area. In that case the safeguards provided by the GDPR apply, such as the standard contractual clauses approved by the European Commission."
+          "p1": "Some of these providers, such as Google, Stripe, Netlify or Sanity, may process data outside the European Economic Area. In that case the safeguards provided by the GDPR apply, such as the standard contractual clauses approved by the European Commission."
         },
         "dataRetention": {
           "title": "DATA RETENTION",
@@ -1050,7 +1052,7 @@
           "bullet2": "Security: Google reCAPTCHA protects the forms against spam. It only loads when you start filling in a form.",
           "bullet3": "Analytics: usage statistics with Google Analytics and Microsoft Clarity (heatmaps and session recordings, with text fields masked). They are only enabled if you accept them.",
           "bullet4": "Third-party content: embedded Google Maps and YouTube videos. They only load if you accept them.",
-          "bullet5": "Marketing: advertising signals and campaign measurement in Google Analytics. They are only enabled if you accept them."
+          "bullet5": "Marketing: Google Ads conversion measurement and advertising signals in Google Analytics. They are only enabled if you accept them."
         },
         "cookiesList": {
           "title": "LIST OF COOKIES USED",
@@ -1061,7 +1063,8 @@
           "bullet4": "_ga_XXXXXXXXXX (Analytics): keeps the session state in Google Analytics 4. Duration: 2 years. Provider: Google. Only with consent",
           "bullet5": "YouTube and Google Maps cookies (Third-party content): set by Google when the video or map loads; their name and duration depend on Google. Only with consent",
           "bullet6": "_clck (Analytics): uniquely identifies the user in Microsoft Clarity. Duration: 1 year. Provider: Microsoft. Only with consent",
-          "bullet7": "_clsk (Analytics): groups page views into a single Microsoft Clarity session. Duration: 1 day. Provider: Microsoft. Only with consent"
+          "bullet7": "_clsk (Analytics): groups page views into a single Microsoft Clarity session. Duration: 1 day. Provider: Microsoft. Only with consent",
+          "bullet8": "_gcl_au (Marketing): Google Ads, attributes conversions to advertising campaigns. Duration: 3 months. Provider: Google. Only with consent"
         },
         "localStorage": {
           "title": "BROWSER LOCAL STORAGE (LocalStorage)",
@@ -1083,7 +1086,7 @@
         },
         "internationalTransfer": {
           "title": "INTERNATIONAL DATA TRANSFERS",
-          "p1": "Some Google services (Analytics, reCAPTCHA, Maps and YouTube) may involve transferring data to servers outside the European Economic Area (for example, the US). These transfers rely on the safeguards provided by the GDPR, such as the standard contractual clauses approved by the European Commission."
+          "p1": "Some Google services (Analytics, Ads, reCAPTCHA, Maps and YouTube) may involve transferring data to servers outside the European Economic Area (for example, the US). These transfers rely on the safeguards provided by the GDPR, such as the standard contractual clauses approved by the European Commission."
         },
         "policyModification": {
           "title": "CHANGES TO THE COOKIE POLICY",

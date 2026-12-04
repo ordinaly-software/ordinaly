@@ -199,6 +199,8 @@ const getPrivacyContent = (t: (key: string, opts?: Record<string, string | numbe
         t('sections.privacy.recipients.bullet5'),
         t('sections.privacy.recipients.bullet6'),
         t('sections.privacy.recipients.bullet7'),
+        t('sections.privacy.recipients.bullet8'),
+        t('sections.privacy.recipients.bullet9'),
       ],
     },
     {
@@ -303,6 +305,7 @@ const getCookiesContent = (t: (key: string, opts?: Record<string, string | numbe
         t('sections.cookies.cookiesList.bullet5'),
         t('sections.cookies.cookiesList.bullet6'),
         t('sections.cookies.cookiesList.bullet7'),
+        t('sections.cookies.cookiesList.bullet8'),
       ],
     },
     {

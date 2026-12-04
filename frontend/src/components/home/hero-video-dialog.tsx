@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { Play, XIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -147,11 +148,12 @@ export function HeroVideoDialog({
         className="group relative flex w-full cursor-pointer border-0 bg-transparent p-0"
         onClick={openModal}
       >
-        <img
+        <Image
           src={resolvedThumbnail}
           alt={thumbnailAlt}
           width={1920}
           height={1080}
+          sizes="(max-width: 1152px) 100vw, 1152px"
           className="aspect-video w-full rounded-lg border object-cover shadow-lg transition-all duration-200 ease-out group-hover:brightness-[0.8]"
         />
         <div className="absolute inset-0 flex scale-[0.9] items-center justify-center rounded-2xl transition-all duration-200 ease-out group-hover:scale-100">
@@ -219,10 +221,12 @@ export function HeroVideoDialog({
                         onClick={handleOpenOnYoutube}
                         className="group relative flex size-full items-center justify-center border-0 bg-black p-0"
                       >
-                        <img
+                        <Image
                           src={resolvedThumbnail}
                           alt={thumbnailAlt}
-                          className="absolute inset-0 size-full object-cover transition-all duration-200 ease-out group-hover:brightness-[0.8]"
+                          fill
+                          sizes="(max-width: 1152px) 100vw, 1152px"
+                          className="object-cover transition-all duration-200 ease-out group-hover:brightness-[0.8]"
                         />
                         <div className="absolute inset-0 flex scale-[0.9] items-center justify-center transition-all duration-200 ease-out group-hover:scale-100">
                           <PlayGlyph />

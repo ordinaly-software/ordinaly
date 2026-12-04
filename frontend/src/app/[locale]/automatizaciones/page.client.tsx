@@ -137,7 +137,7 @@ export default function AutomatizacionesCampaign() {
     ? [
         {
           key: "pricing",
-          size: "lg",
+          size: "md",
           eyebrow: pricing.instanceLabel,
           title: pricing.instancePrice,
           description: (
@@ -158,15 +158,7 @@ export default function AutomatizacionesCampaign() {
     : [];
 
   const infocards: InfoCardItem[] = [
-    { key: "workflow-image", size: "lg", image: `/static/${slug}/workflow.webp` },
-    ...observabilityCard,
-    {
-      key: "vps",
-      size: "lg",
-      title: infoCardTexts[1]?.name,
-      description: infoCardTexts[1]?.description,
-      image: `/static/servicios/vps.webp`,
-    },
+    { key: "workflow-image", size: "md", image: `/static/${slug}/workflow.webp` },
     { key: "no-limits", size: "sm", title: infoCardTexts[2]?.name, description: infoCardTexts[2]?.description },
     {
       key: "team",
@@ -177,6 +169,14 @@ export default function AutomatizacionesCampaign() {
     },
     { key: "free-software", size: "sm", title: infoCardTexts[0]?.name, description: infoCardTexts[0]?.description },
     ...pricingCard,
+    ...observabilityCard,
+    {
+      key: "vps",
+      size: "lg",
+      title: infoCardTexts[1]?.name,
+      description: infoCardTexts[1]?.description,
+      image: `/static/servicios/vps.webp`,
+    },
   ];
 
   return (
