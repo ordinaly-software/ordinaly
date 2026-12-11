@@ -28,7 +28,6 @@ import WhatsAppBubbleSkeleton from "@/components/home/whatsapp-bubble-skeleton";
 import { InfoCardCarousel, type InfoCardItem } from "@/components/landing/info-card-carousel";
 import { AnimatedList } from "@/components/ui/animated-list";
 import { CampaignFooter, CampaignNavbar } from "@/components/campaign/campaign-navbar-footer";
-import GoogleTagManager from "@/components/analytics/google-tag-manager";
 import ReCaptchaWrapper from "../recaptcha-provider";
 
 const WhatsAppBubble = dynamic(() => import("@/components/home/whatsapp-bubble"), {
@@ -181,7 +180,6 @@ export default function AutomatizacionesCampaign() {
 
   return (
     <div className="relative bg-white dark:bg-neutral-900">
-      <GoogleTagManager />
       <CampaignNavbar />
 
       {/* HERO — always black with the n8n dot grid, so it opts into the dark palette

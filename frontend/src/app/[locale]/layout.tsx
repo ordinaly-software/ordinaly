@@ -19,8 +19,7 @@ import { getSiteCourses } from "@/lib/site-data";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ServiceWorkerRegistrar from "@/components/pwa/service-worker-registrar";
-import GoogleAnalyticsLoader from "@/components/analytics/google-analytics-loader";
-import MicrosoftClarity from "@/components/analytics/microsoft-clarity";
+import GoogleTagManager from "@/components/analytics/google-tag-manager";
 import AutoKeywords from "@/components/seo/auto-keywords";
 import CourseSchema from "@/components/seo/course-schema";
 
@@ -190,8 +189,7 @@ export default async function RootLayout({
             {tCommon("skipToContent")}
           </a>
 
-          <GoogleAnalyticsLoader />
-          <MicrosoftClarity />
+          <GoogleTagManager />
 
           <NextIntlClientProvider>
             <ThemeProvider>
