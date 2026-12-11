@@ -18,6 +18,8 @@ const WhatsAppBubble = () => {
   const handleWhatsAppChat = () => {
     const whatsappUrl = getWhatsAppUrl(t('defaultWhatsAppMessage'));
     if (!whatsappUrl) return;
+    // The button opens WhatsApp with window.open, so GTM's link-click triggers can't see it.
+    window.dataLayer?.push({ event: 'whatsapp_click', link_url: whatsappUrl });
     window.open(whatsappUrl, '_blank');
     closeModal();
   };

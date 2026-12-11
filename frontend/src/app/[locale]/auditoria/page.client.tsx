@@ -9,7 +9,6 @@ import { InfoCardCarousel, type InfoCardItem } from "@/components/landing/info-c
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { RichText } from "@/components/ui/highlight";
 import { CampaignFooter, CampaignNavbar } from "@/components/campaign/campaign-navbar-footer";
-import GoogleTagManager from "@/components/analytics/google-tag-manager";
 import { FloatingCta } from "@/components/landing/floating-cta";
 import WhatsAppBubbleSkeleton from "@/components/home/whatsapp-bubble-skeleton";
 import ReCaptchaWrapper from "../recaptcha-provider";
@@ -72,7 +71,6 @@ export default function AuditoriaCampaign() {
 
   return (
     <div className="relative z-20 isolate bg-white dark:bg-neutral-900 transition-colors">
-      <GoogleTagManager />
       <CampaignNavbar />
 
       {/* HERO */}
