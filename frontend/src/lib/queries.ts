@@ -6,11 +6,11 @@ const publicPostFilter =
 const publicBlogFilter = `${publicPostFilter} && postType != "news"`;
 const publicNewsFilter = `${publicPostFilter} && postType == "news"`;
 
-const searchableBlogFilter =
-  `${publicBlogFilter} && (!defined($q) || $q == "" || pt::text(body) match $q) && (!defined($cat) || $cat == "" || $cat in categories[]->slug.current)`;
+const categoryFilter = '(!defined($cat) || $cat == "" || $cat in categories[]->slug.current)';
 
-const searchableNewsFilter =
-  `${publicNewsFilter} && (!defined($q) || $q == "" || pt::text(body) match $q) && (!defined($cat) || $cat == "" || $cat in categories[]->slug.current)`;
+const listedBlogFilter = `${publicBlogFilter} && ${categoryFilter}`;
+
+const listedNewsFilter = `${publicNewsFilter} && ${categoryFilter}`;
 
 const orderedPosts = '| order(coalesce(publishedAt,_updatedAt) desc)';
 
@@ -62,24 +62,30 @@ export const listPosts = groq`*[${publicBlogFilter}] ${orderedPosts} [0...50] ${
 export const listNewsPosts = groq`*[${publicNewsFilter}] ${orderedPosts} [0...50] ${postCardFields}`
 
 export const paginatedPosts: string = groq`{
-  "items": *[${searchableBlogFilter}] ${orderedPosts} [$offset...$end] ${postCardFields},
-  "total": count(*[${searchableBlogFilter}])
+  "items": *[${listedBlogFilter}] ${orderedPosts} [$offset...$end] ${postCardFields},
+  "total": count(*[${listedBlogFilter}])
 }`
 
 export const paginatedPostsAsc: string = groq`{
-  "items": *[${searchableBlogFilter}] | order(coalesce(publishedAt,_updatedAt) asc) [$offset...$end] ${postCardFields},
-  "total": count(*[${searchableBlogFilter}])
+  "items": *[${listedBlogFilter}] | order(coalesce(publishedAt,_updatedAt) asc) [$offset...$end] ${postCardFields},
+  "total": count(*[${listedBlogFilter}])
 }`
 
 export const paginatedNewsPosts: string = groq`{
-  "items": *[${searchableNewsFilter}] ${orderedPosts} [$offset...$end] ${postCardFields},
-  "total": count(*[${searchableNewsFilter}])
+  "items": *[${listedNewsFilter}] ${orderedPosts} [$offset...$end] ${postCardFields},
+  "total": count(*[${listedNewsFilter}])
 }`
 
 export const paginatedNewsPostsAsc: string = groq`{
-  "items": *[${searchableNewsFilter}] | order(coalesce(publishedAt,_updatedAt) asc) [$offset...$end] ${postCardFields},
-  "total": count(*[${searchableNewsFilter}])
+  "items": *[${listedNewsFilter}] | order(coalesce(publishedAt,_updatedAt) asc) [$offset...$end] ${postCardFields},
+  "total": count(*[${listedNewsFilter}])
 }`
+
+// Text of every listed post, newest first, for the accent-insensitive search in search-posts.ts.
+const searchText = '{_id, "text": [title, seoTitle, seoDescription, excerpt, mainImage.caption, pt::text(body)]}';
+export const blogSearchIndex = groq`*[${listedBlogFilter}] ${orderedPosts} ${searchText}`
+export const newsSearchIndex = groq`*[${listedNewsFilter}] ${orderedPosts} ${searchText}`
+export const postsByIds = groq`*[_id in $ids] ${postCardFields}`
 
 // Query for highlighted/featured posts (category = "Destacado" or "highlighted")
 export const highlightedPosts = groq`*[${publicBlogFilter} && count((categories[]->slug.current)[@ in ["destacado", "highlighted"]]) > 0] ${orderedPosts} [0...10] ${postCardFields}`

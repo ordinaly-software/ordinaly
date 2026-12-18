@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import type { QueryParams } from "@sanity/client";
 import { client } from "@/lib/sanity";
-import { paginatedPosts, paginatedPostsAsc, highlightedPosts } from "@/lib/queries";
+import { highlightedPosts } from "@/lib/queries";
+import { fetchPostPage } from "@/lib/search-posts";
 import { createPageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import BreadcrumbSchema from "@/components/seo/breadcrumb-schema";
@@ -60,18 +60,8 @@ export default async function BlogIndex({
   const cat = (Array.isArray(rawCat) ? rawCat[0] : rawCat) ?? null;
   const order = (Array.isArray(rawOrder) ? rawOrder[0] : rawOrder) === 'asc' ? 'asc' : 'desc';
 
-  const queryParams = {
-    offset,
-    end,
-    q,
-    tag: null,
-    cat,
-  } as unknown as QueryParams;
-
-  const query = order === 'asc' ? paginatedPostsAsc : paginatedPosts;
-
   const [{ items, total }, highlighted] = await Promise.all([
-    client.fetch(query, queryParams, { next: { tags: ['blog'] } }),
+    fetchPostPage('blog', { q, cat, order, offset, end }, { next: { tags: ['blog'] } }),
     client.fetch(highlightedPosts, {}, { next: { tags: ['blog'] } })
   ]);
 
