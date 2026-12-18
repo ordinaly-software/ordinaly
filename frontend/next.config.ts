@@ -26,7 +26,7 @@ const contentSecurityPolicy = [
   `img-src 'self' data: blob: https: ${cspApiOrigin}`,
   `media-src 'self' blob: https://cdn.sanity.io ${cspApiOrigin}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${cspApiOrigin} https://*.sanity.io https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.es https://*.clarity.ms https://c.bing.com${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' ${cspApiOrigin} https://*.sanity.io https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://*.doubleclick.net https://pagead2.googlesyndication.com https://www.google.es https://*.clarity.ms https://c.bing.com${isDev ? ' ws: wss:' : ''}`,
   'frame-src https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.googletagmanager.com https://td.doubleclick.net',
   "worker-src 'self'",
   "manifest-src 'self'",
