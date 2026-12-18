@@ -6,6 +6,11 @@ import { postBySlug, relatedPosts } from "@/lib/queries";
 import { urlFor } from "@/lib/image";
 import BreadcrumbSchema from "@/components/seo/breadcrumb-schema";
 
+// Render each post on first visit and cache it (ISR); /api/revalidate purges it by tag.
+export async function generateStaticParams() {
+  return [];
+}
+
 async function fetchBlogPost(slug: string) {
   try {
     const p = await client.fetch(postBySlug, { slug }, { next: { tags: ['blog', `post:${slug}`] } });

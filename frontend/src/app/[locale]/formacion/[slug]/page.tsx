@@ -10,6 +10,11 @@ type Course = {
   image?: string | null;
 };
 
+// Render each course on first visit and cache it (ISR, refreshed by the fetch revalidate below).
+export async function generateStaticParams() {
+  return [];
+}
+
 const FALLBACK_API_BASE_URL = "https://api.ordinaly.ai";
 const FALLBACK_OG_IMAGE = "/og-image.png";
 
