@@ -315,7 +315,7 @@ export default function ConsultoraTecnologicaSevillaPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-clay-fill dark:bg-clay-fill text-white dark:text-white transition hover:brightness-110"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0d6e0c] text-white dark:bg-[#3FBD6F] dark:text-[#0B1B17] transition hover:brightness-110"
               >
                 <IconWhatsApp size={18} />
               </a>

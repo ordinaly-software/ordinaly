@@ -2,7 +2,7 @@
 
 export default function WhatsAppBubbleSkeleton() {
   return (
-    <div className="fixed bottom-24 left-6 z-40">
+    <div className="fixed bottom-6 left-6 z-40">
       <div
         className="h-12 w-12 rounded-full bg-[#0D6E0C] animate-pulse shadow-lg dark:bg-[#3FBD6F]"
         aria-hidden="true"

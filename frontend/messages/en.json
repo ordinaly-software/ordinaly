@@ -320,16 +320,7 @@
   "whatsapp": {
     "openLine": "Talk to our team",
     "tooltip": "Need personalized commercial or technical help?",
-    "title": "Personalized assistance",
-    "description": "Connect with our commercial or technical specialists to co-design the ideal automation, pricing, and rollout plan for your business.",
-    "canHelpWith": "How can our specialists assist?",
-    "help1": "Service scoping and strategy",
-    "help2": "Budget, ROI, and pricing guidance",
-    "help3": "Implementation timelines",
-    "help4": "Technical clarifications",
-    "help5": "Custom proposals and SLAs",
-    "requestAssistance": "Request assistance",
-    "defaultWhatsAppMessage": "Hello, I would like to speak with Ordinaly's commercial or technical team."
+    "defaultWhatsAppMessage": "Hi, my name is [your name].\n\n- Company: [your company name]\n- Email: [your email]\n- I'd like to: [tell us about your case or what you want to automate]"
   },
   "signin": {
     "title": "Sign in to your Ordinaly account",

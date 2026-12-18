@@ -1,6 +1,5 @@
 import {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
-import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
  
 const isDev = process.env.NODE_ENV === 'development';
 const forceImageOptimization = process.env.NEXT_PUBLIC_LH === 'true';
@@ -263,6 +262,3 @@ const nextConfig: NextConfig = {
  
 const withNextIntl = createNextIntlPlugin();
 export default withNextIntl(nextConfig);
-
-// Exposes Cloudflare bindings (R2, D1, Images...) to `next dev`.
-initOpenNextCloudflareForDev();

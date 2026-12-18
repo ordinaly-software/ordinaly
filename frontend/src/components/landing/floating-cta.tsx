@@ -37,7 +37,7 @@ export function FloatingCta({ href, label }: { href: string; label: string }) {
                 {...buttonProps}
                 layout
                 transition={{ layout: { type: "spring", bounce: 0, duration: 0.45 } }}
-                className="flex w-full items-center gap-2 sm:gap-3 overflow-hidden whitespace-nowrap text-sm sm:text-base text-white font-semibold px-4 sm:px-6 py-3 shadow-xl"
+                className="flex h-12 w-full items-center gap-2 sm:gap-3 overflow-hidden whitespace-nowrap text-sm sm:text-base text-white font-semibold px-4 sm:px-6 shadow-xl"
                 style={{ backgroundColor: "var(--swatch--clay-fill)", borderRadius: 9999 }}
               >
                 <AnimatePresence mode="popLayout" initial={false}>
