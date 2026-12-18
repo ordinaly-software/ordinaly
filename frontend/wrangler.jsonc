@@ -3,7 +3,10 @@
 	"main": ".open-next/worker.js",
 	"name": "ordinaly",
 	"compatibility_date": "2026-12-18",
-	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
 	// Server env vars and secrets are set in the Cloudflare dashboard: don't wipe them on deploy.
 	"keep_vars": true,
 	"assets": {
@@ -36,7 +39,9 @@
 	"migrations": [
 		{
 			"tag": "v1",
-			"new_sqlite_classes": ["DOQueueHandler"]
+			"new_sqlite_classes": [
+				"DOQueueHandler"
+			]
 		}
 	],
 	// On-demand revalidation (revalidateTag / revalidatePath from /api/revalidate)
@@ -44,8 +49,7 @@
 		{
 			"binding": "NEXT_TAG_CACHE_D1",
 			"database_name": "ordinaly-tag-cache",
-			// Replace with the id printed by: npx wrangler d1 create ordinaly-tag-cache
-			"database_id": "REPLACE_WITH_D1_DATABASE_ID"
+			"database_id": "98f7e90e-d07c-4162-ab76-66c289032429"
 		}
 	],
 	"images": {
