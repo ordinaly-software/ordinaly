@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createPageMetadata } from "@/lib/metadata";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import AutomatizacionesCampaign from "./page.client";
+
+export const revalidate = 3600; // ISR: refresh Google reviews every hour
 
 // Ad campaign landing: Spanish only and kept out of search results.
 export async function generateMetadata({
@@ -30,5 +33,5 @@ export default async function Page({
 }) {
   const { locale } = await params;
   if (locale === "en") notFound();
-  return <AutomatizacionesCampaign />;
+  return <AutomatizacionesCampaign googleReviews={await getGoogleReviews()} />;
 }

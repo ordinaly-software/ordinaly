@@ -42,6 +42,7 @@ const toolLogos: LogoLoopItem[] = [
 
 interface ToolsShowcaseProps {
   title: string;
+  description?: string;
   titleTag?: "h2" | "h3";
   logos?: LogoLoopItem[];
   className?: string;
@@ -49,7 +50,7 @@ interface ToolsShowcaseProps {
   children?: ReactNode;
 }
 
-export function ToolsShowcase({ title, titleTag = "h2", logos = toolLogos, className, children }: ToolsShowcaseProps) {
+export function ToolsShowcase({ title, description, titleTag = "h2", logos = toolLogos, className, children }: ToolsShowcaseProps) {
   return (
     <section className={cn("w-full max-w-[1600px] mx-auto px-4 md:px-8 xl:px-12 pb-12", className)}>
       <div className="rounded-3xl border border-[--color-border-subtle] bg-[--swatch--slate-dark] p-8 md:p-12 dark:border-white/10">
@@ -59,6 +60,7 @@ export function ToolsShowcase({ title, titleTag = "h2", logos = toolLogos, class
           ) : (
             <h2 className="text-2xl font-semibold tracking-[-0.03em]">{title}</h2>
           )}
+          {description && <p className="mx-auto max-w-2xl text-white/70">{description}</p>}
         </div>
         <div style={{ height: "80px", position: "relative", overflow: "hidden" }}>
           <LogoLoop
