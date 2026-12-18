@@ -61,7 +61,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@netlify/plugin-nextjs": "^5.15.9",
     "@tailwindcss/postcss": "^4.1.8",
     "@types/babel__generator": "^7.27.0",
     "@types/babel__template": "^7.4.4",

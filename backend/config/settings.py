@@ -187,18 +187,13 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# CORS para producción y previews de Netlify
+# CORS para producción
 CORS_ALLOWED_ORIGINS = [
-    'https://ordinaly.netlify.app',
     'https://ordinaly.ai',
     'https://api.ordinaly.ai',
 ]
 if DEBUG:
     CORS_ALLOWED_ORIGINS.append('http://localhost:3000')
-# Permitir cualquier subdominio de Netlify para previews (solo para desarrollo/staging)
-CORS_ALLOWED_ORIGIN_REGEXES = [
-    r"^https:\/\/[a-z0-9\-]+--ordinaly\.netlify\.app$",
-]
 
 # HTTPS hardening (production only). The proxy in front of gunicorn must send
 # X-Forwarded-Proto, otherwise Django sees plain HTTP and omits HSTS.

@@ -252,7 +252,7 @@ const nextConfig: NextConfig = {
       { source: '/en/chatbots-personalizados-para-empresas', destination: '/en/agente-de-llamadas-ia', permanent: true },
       { source: '/automatizaciones-chatbots', destination: '/agente-de-llamadas-ia', permanent: true },
       { source: '/en/automatizaciones-chatbots', destination: '/en/agente-de-llamadas-ia', permanent: true },
-      // Legacy /services/[slug] paths (moved from netlify.toml)
+      // Legacy /services/[slug] paths
       { source: '/services/:slug', destination: '/:slug', permanent: true },
       { source: '/es/services/:slug', destination: '/:slug', permanent: true },
       { source: '/en/services/:slug', destination: '/en/:slug', permanent: true },

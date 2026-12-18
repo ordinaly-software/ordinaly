@@ -994,7 +994,7 @@
           "bullet2": "Google Analytics y Microsoft Clarity, para el análisis de uso del sitio web, incluidos mapas de calor y grabaciones de sesión (solo si aceptas las cookies analíticas)",
           "bullet3": "Google reCAPTCHA, para proteger los formularios frente a spam",
           "bullet4": "Google Maps y YouTube, para mostrar mapas y vídeos incrustados (solo si aceptas el contenido de terceros)",
-          "bullet5": "Netlify, para el alojamiento del sitio web",
+          "bullet5": "Cloudflare, para el alojamiento del sitio web y su red de distribución (CDN)",
           "bullet6": "Hostinger, para el alojamiento del servidor, la base de datos y los archivos del servicio",
           "bullet7": "Servicio de envío de correo electrónico del propio sitio, para los mensajes del servicio (verificación de cuenta, avisos)",
           "bullet8": "Google Ads, para medir las conversiones de nuestras campañas publicitarias (las cookies publicitarias solo se instalan si aceptas las de marketing)",
@@ -1002,7 +1002,7 @@
         },
         "internationalTransfers": {
           "title": "TRANSFERENCIAS INTERNACIONALES",
-          "p1": "Algunos de estos proveedores, como Google, Stripe, Netlify o Sanity, pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
+          "p1": "Algunos de estos proveedores, como Google, Stripe, Cloudflare o Sanity, pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías previstas por el RGPD, como las cláusulas contractuales tipo aprobadas por la Comisión Europea."
         },
         "dataRetention": {
           "title": "CONSERVACIÓN DE LOS DATOS",
