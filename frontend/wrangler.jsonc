@@ -1,0 +1,62 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "ordinaly",
+	"compatibility_date": "2026-12-18",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	// Server env vars and secrets are set in the Cloudflare dashboard: don't wipe them on deploy.
+	"keep_vars": true,
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "ordinaly"
+		}
+	],
+	// ISR / data cache. See https://opennext.js.org/cloudflare/caching
+	"r2_buckets": [
+		{
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "ordinaly-opennext-cache"
+		}
+	],
+	// Time-based revalidation queue
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "NEXT_CACHE_DO_QUEUE",
+				"class_name": "DOQueueHandler"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"DOQueueHandler"
+			]
+		}
+	],
+	// On-demand revalidation (revalidateTag / revalidatePath from /api/revalidate)
+	"d1_databases": [
+		{
+			"binding": "NEXT_TAG_CACHE_D1",
+			"database_name": "ordinaly-tag-cache",
+			"database_id": "98f7e90e-d07c-4162-ab76-66c289032429"
+		}
+	],
+	"images": {
+		// next/image optimization via Cloudflare Images
+		"binding": "IMAGES"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

@@ -1,5 +1,6 @@
 import {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
  
 const isDev = process.env.NODE_ENV === 'development';
 const forceImageOptimization = process.env.NEXT_PUBLIC_LH === 'true';
@@ -251,9 +252,17 @@ const nextConfig: NextConfig = {
       { source: '/en/chatbots-personalizados-para-empresas', destination: '/en/agente-de-llamadas-ia', permanent: true },
       { source: '/automatizaciones-chatbots', destination: '/agente-de-llamadas-ia', permanent: true },
       { source: '/en/automatizaciones-chatbots', destination: '/en/agente-de-llamadas-ia', permanent: true },
+      // Legacy /services/[slug] paths (moved from netlify.toml)
+      { source: '/services/:slug', destination: '/:slug', permanent: true },
+      { source: '/es/services/:slug', destination: '/:slug', permanent: true },
+      { source: '/en/services/:slug', destination: '/en/:slug', permanent: true },
+      { source: '/es/chatbots-empresas-sevilla', destination: '/chatbots-empresas-sevilla', permanent: true },
     ];
   },
 };
  
 const withNextIntl = createNextIntlPlugin();
 export default withNextIntl(nextConfig);
+
+// Exposes Cloudflare bindings (R2, D1, Images...) to `next dev`.
+initOpenNextCloudflareForDev();

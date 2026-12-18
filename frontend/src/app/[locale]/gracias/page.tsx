@@ -23,13 +23,10 @@ export async function generateMetadata({
 
 export default async function Page({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
   if (locale === "en") notFound();
-  const { origen } = await searchParams;
-  return <GraciasPage origen={typeof origen === "string" ? origen : undefined} />;
+  return <GraciasPage />;
 }

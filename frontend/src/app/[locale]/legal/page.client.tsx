@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, Suspense } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -436,6 +436,20 @@ const getLicenseContent = (t: (key: string, opts?: Record<string, string | numbe
   ],
 });
 
+// Reads ?tab in its own Suspense boundary so the static page still ships the legal text in its HTML.
+const TabFromUrl = ({ onTab }: { onTab: (tab: LegalTab) => void }) => {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const tab = searchParams?.get("tab") as LegalTab | null;
+    if (tab && ["terms", "privacy", "cookies", "license"].includes(tab)) {
+      onTab(tab);
+    }
+  }, [searchParams, onTab]);
+
+  return null;
+};
+
 const LegalPage = () => {
   const t = useTranslations("legal");
   const tCommon = useTranslations("common");
@@ -457,14 +471,6 @@ const LegalPage = () => {
     }
   });
 
-  const searchParams = useSearchParams();
-  
-  useEffect(() => {
-    const tab = searchParams?.get("tab") as LegalTab | null;
-    if (tab && ["terms", "privacy", "cookies", "license"].includes(tab)) {
-      setActiveTab(tab);
-    }
-  }, [searchParams]);
 
   // Listen to cookie preferences changes
   useEffect(() => {
@@ -559,6 +565,9 @@ const LegalPage = () => {
 
   return (
     <div className="min-h-screen bg-ivory-light dark:bg-slate-dark text-gray-800 dark:text-white transition-colors duration-300">
+      <Suspense fallback={null}>
+        <TabFromUrl onTab={setActiveTab} />
+      </Suspense>
 
       {alert && (
         <Alert

@@ -1,0 +1,13 @@
+# Cloudflare serves files from .open-next/assets directly, so next.config headers() don't apply to them.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Decorative looping videos: not watch pages, so keep them out of Google's video index
+/static/agente-de-llamadas-ia/*
+  X-Robots-Tag: noindex
+
+/static/desarrollo-de-app-webs/ui.mp4
+  X-Robots-Tag: noindex
