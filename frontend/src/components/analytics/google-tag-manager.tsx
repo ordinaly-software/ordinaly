@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useCookiePreferences } from "@/hooks/useCookiePreferences";
+import { applyConsentMode } from "@/utils/cookie-manager";
 import { isCampaignPath } from "@/components/campaign/campaign-navbar-footer";
 
 const GTM_ID = "GTM-M8PWRWDV";
@@ -28,31 +29,31 @@ export default function GoogleTagManager() {
   const enabled = Boolean(preferences?.analytics || preferences?.marketing);
 
   useEffect(() => {
-    if (!enabled || loaded || !preferences) return;
+    if (!enabled || loaded) return;
     loaded = true;
 
-    const analytics = preferences.analytics ? "granted" : "denied";
-    const ads = preferences.marketing ? "granted" : "denied";
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
       // Consent Mode commands must be pushed as the `arguments` object, not an array.
       window.dataLayer!.push(arguments);
     };
+    // Google expects everything denied by default and the visitor's choice sent as an update.
     window.gtag("consent", "default", {
-      analytics_storage: analytics,
-      ad_storage: ads,
-      ad_user_data: ads,
-      ad_personalization: ads,
-      functionality_storage: preferences.functional !== false ? "granted" : "denied",
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      functionality_storage: "denied",
       security_storage: "granted",
     });
+    applyConsentMode();
     window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
 
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
     document.head.appendChild(script);
-  }, [enabled, preferences]);
+  }, [enabled]);
 
   // Declared after the loader so the consent default is always queued before the first page view.
   useEffect(() => {

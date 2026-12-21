@@ -1,6 +1,5 @@
 "use client";
 
-import { useMessages } from "next-intl";
 import dynamic from "next/dynamic";
 import {
   IconBrandGmail,
@@ -29,6 +28,9 @@ import { InfoCardCarousel, type InfoCardItem } from "@/components/landing/info-c
 import { AnimatedList } from "@/components/ui/animated-list";
 import { CampaignFooter, CampaignNavbar } from "@/components/campaign/campaign-navbar-footer";
 import ReCaptchaWrapper from "../recaptcha-provider";
+import { useMessages, useTranslations } from "next-intl";
+import { TestimonialsSection } from "@/components/home/testimonials-section";
+import type { GoogleReviewsPayload } from "@/lib/google-reviews";
 
 const WhatsAppBubble = dynamic(() => import("@/components/home/whatsapp-bubble"), {
   loading: () => <WhatsAppBubbleSkeleton />,
@@ -102,7 +104,8 @@ function WorkflowEventCard({ event }: { event: WorkflowEvent }) {
   );
 }
 
-export default function AutomatizacionesCampaign() {
+export default function AutomatizacionesCampaign({ googleReviews }: { googleReviews: GoogleReviewsPayload | null }) {
+  const tHome = useTranslations("home");
   const messages = useMessages() as { landings?: Record<string, LandingContent> };
   const content = messages.landings?.[slug];
 
@@ -202,6 +205,10 @@ export default function AutomatizacionesCampaign() {
           <div className="text-left">
             <h1 className="mt-6 text-4xl md:text-6xl font-bold leading-tight">{content.title}</h1>
             <p className="mt-6 text-lg text-white/70 max-w-xl">{content.subtitle}</p>
+            <p className="mt-4 text-lg text-white/70 max-w-xl">
+              Conectamos las herramientas que ya usas y automatizamos las tareas repetitivas: captación de leads, avisos por
+              WhatsApp, citas, facturas o informes. Trabajamos con n8n en tu propio servidor, sin pagar por cada ejecución.
+            </p>
             <a
               href="#formulario"
               className="mt-10 inline-flex rounded-full bg-clay-fill dark:bg-clay-fill px-8 py-4 font-semibold text-white dark:text-white shadow-lg transition hover:scale-105"
@@ -221,7 +228,11 @@ export default function AutomatizacionesCampaign() {
       {/* INTEGRATIONS MARQUEE */}
       {content.sectionTitles?.integrations && (
         <div id="integraciones" className="scroll-mt-24 bg-white pt-14 md:pt-16 dark:bg-neutral-900">
-          <ToolsShowcase title={content.sectionTitles.integrations} logos={integrationLogos}>
+          <ToolsShowcase
+            title={content.sectionTitles.integrations}
+            description="Si tu herramienta tiene API, la integramos: correo, calendario, CRM, ERP, hojas de cálculo o mensajería. Los datos pasan solos de una a otra, sin copiar y pegar, y recibes un aviso si algo falla."
+            logos={integrationLogos}
+          >
             <div className="mt-8 flex justify-center">
               <a
                 href="#formulario"
@@ -241,6 +252,15 @@ export default function AutomatizacionesCampaign() {
           {content.sectionTitles?.infocardsTitle}
         </h2>
         <InfoCardCarousel items={infocards} className="max-w-[1600px] mx-auto" />
+        <div className="mt-8 flex justify-center">
+          <a
+            href="#formulario"
+            className="inline-flex items-center gap-2 rounded-full bg-clay-fill px-8 py-4 font-semibold text-white shadow-lg transition hover:scale-105"
+          >
+            {content.heroCtaLabel}
+            <ArrowRight className="h-5 w-5" />
+          </a>
+        </div>
       </section>
 
       {/* CTA BANNER */}
@@ -309,6 +329,11 @@ export default function AutomatizacionesCampaign() {
           </div>
         </section>
       )}
+
+      {/* TESTIMONIALS: real Google reviews only, without links that leave the landing. */}
+      {googleReviews?.reviews.length ? (
+        <TestimonialsSection t={tHome} initialData={googleReviews} hideLinks />
+      ) : null}
 
       <div id="preguntas-frecuentes" className="scroll-mt-24">
         <FaqAccordion

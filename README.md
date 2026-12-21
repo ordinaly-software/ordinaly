@@ -41,6 +41,12 @@
     - [5.3.3 Backend (Django)](#533-backend-django)
     - [5.3.4 Frontend (Next.js)](#534-frontend-nextjs)
     - [5.3.5 Build de producción (opcional)](#535-build-de-producción-opcional)
+  - [5.4 Despliegue del frontend (Cloudflare Workers)](#54-despliegue-del-frontend-cloudflare-workers)
+    - [5.4.1 Cómo funciona](#541-cómo-funciona)
+    - [5.4.2 Despliegue automático](#542-despliegue-automático)
+    - [5.4.3 Variables de entorno](#543-variables-de-entorno)
+    - [5.4.4 Montarlo desde cero (cuenta nueva)](#544-montarlo-desde-cero-cuenta-nueva)
+    - [5.4.5 Dominio y DNS](#545-dominio-y-dns)
 - [6. Documentación de la API](#6-documentación-de-la-api)
 - [7. Autenticación](#7-autenticación)
   - [7.1 Cómo se entra y se conectan los métodos](#71-cómo-se-entra-y-se-conectan-los-métodos)
@@ -430,6 +436,81 @@ cd ../frontend
 npm run build
 npm run start -- -p 3000
 ```
+
+Esto levanta el servidor de Node de Next.js. Para probar el build tal y como corre en producción (Cloudflare), usa `npm run preview` ([5.4.4](#544-probar-el-build-de-cloudflare-en-local)).
+
+### 5.4 Despliegue del frontend (Cloudflare Workers)
+
+El backend se despliega por SSH en el VPS (`.github/workflows/deploy.yml`). El frontend corre en **Cloudflare Workers** con el adaptador [OpenNext](https://opennext.js.org/cloudflare) (`@opennextjs/cloudflare`), que convierte el build de Next.js en un Worker.
+
+#### 5.4.1 Cómo funciona
+
+Toda la configuración está en `frontend/wrangler.jsonc` y `frontend/open-next.config.ts`. El Worker se llama `ordinaly` y usa estos recursos de Cloudflare:
+
+| Binding | Recurso | Para qué |
+| --- | --- | --- |
+| `ASSETS` | Static assets | Ficheros de `public/` y `/_next/static`; no cuentan como peticiones al Worker |
+| `NEXT_INC_CACHE_R2_BUCKET` | R2 `ordinaly-opennext-cache` | Caché de ISR (páginas y datos) |
+| `NEXT_CACHE_DO_QUEUE` | Durable Object `DOQueueHandler` | Revalidación por tiempo (`revalidate = N`) |
+| `NEXT_TAG_CACHE_D1` | D1 `ordinaly-tag-cache` | Revalidación bajo demanda (`revalidateTag` / `revalidatePath` desde `/api/revalidate`, que llama el webhook de Sanity) |
+| `IMAGES` | Cloudflare Images | Optimización de `next/image` |
+| `WORKER_SELF_REFERENCE` | El propio Worker | Lo necesita OpenNext para la caché |
+
+Diferencias con un servidor Next.js normal:
+
+- **Cabeceras de ficheros estáticos:** los sirve Cloudflare sin pasar por Next.js, así que `headers()` de `next.config.ts` no les aplica. Sus cabeceras (caché, `noindex` de vídeos) van en `frontend/public/_headers`. Las redirecciones siguen en `next.config.ts` y en `src/proxy.ts`.
+- **Solo runtime de Node.js:** no se puede usar `export const runtime = "edge"`.
+- **CPU:** en el plan gratuito de Workers cada petición tiene 10 ms de CPU (error 1102 si se supera). Por eso las páginas que no lo necesitan se sirven desde la caché de ISR en vez de renderizarse en cada visita. Antes de poner `force-dynamic` o leer `searchParams` en el servidor de una página, piensa si puede ser ISR. Las métricas de CPU están en *Workers & Pages → ordinaly → Metrics*.
+- **`images.minimumCacheTTL`** no tiene efecto con Cloudflare Images.
+
+#### 5.4.2 Despliegue automático
+
+`.github/workflows/deploy-frontend.yml` despliega al hacer push a `main` si cambia algo en `frontend/` (también se puede lanzar a mano desde *Actions → Run workflow*). Ejecuta `npm run deploy`, que compila con OpenNext, rellena la caché remota y sube el Worker.
+
+> [!WARNING]
+> No despliegues desde tu máquina con `npm run deploy`: el build lee tu `.env.local` y las `NEXT_PUBLIC_*` de desarrollo (por ejemplo la API en localhost) quedarían dentro del bundle de producción. Despliega siempre desde la Action.
+
+#### 5.4.3 Variables de entorno
+
+Hay dos sitios, según cuándo se lea la variable:
+
+- **Build (GitHub → repo → *Settings → Secrets and variables → Actions*):** las `NEXT_PUBLIC_*` se incrustan en el bundle, y el resto se usan al prerenderizar las páginas ISR (reseñas de Google en la home, schema de cursos).
+  - *Secrets:* `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `GOOGLE_PLACES_API_KEY`.
+  - *Variables:* `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `NEXT_PUBLIC_RECAPTCHA_USE_NET`, `NEXT_PUBLIC_WHATSAPP_PHONE_NUMBER`, `GOOGLE_PLACE_ID`. Opcionales (tienen valor por defecto en el código): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_API_VERSION` y las `SCHEMA_*`.
+- **Runtime (Cloudflare → *Workers & Pages → ordinaly → Settings → Variables and Secrets*):** las que leen las rutas de API y las páginas al renderizarse.
+  - *Secrets:* `RECAPTCHA_SECRET_KEY`, `REVALIDATE_SECRET`, `GOOGLE_PLACES_API_KEY`.
+  - *Texto:* `RECAPTCHA_MIN_SCORE`, `GOOGLE_PLACE_ID`.
+
+`wrangler.jsonc` tiene `keep_vars: true`, así que un despliegue no borra las variables configuradas en el dashboard. Si añades una variable nueva al código, dala de alta en el sitio que toque (o en los dos) y, si es de build, añádela también al `env:` del workflow.
+
+#### 5.4.4 Montarlo desde cero (cuenta nueva)
+
+Solo hace falta si se cambia de cuenta de Cloudflare o hay que recrear los recursos. Así se montó la primera vez:
+
+```sh
+cd frontend
+npx wrangler login
+npx wrangler r2 bucket create ordinaly-opennext-cache
+npx wrangler d1 create ordinaly-tag-cache   # copia el database_id que devuelve a d1_databases en wrangler.jsonc
+```
+
+Si Wrangler pregunta si quieres que añada el binding a la configuración, responde que no: los bindings ya están en `wrangler.jsonc` con los nombres que espera OpenNext (`NEXT_INC_CACHE_R2_BUCKET` y `NEXT_TAG_CACHE_D1`). La tabla `revalidations` de D1 la crea el propio despliegue.
+
+Después:
+
+1. **Token de API** (*My Profile → API Tokens → Create Token*): plantilla *Edit Cloudflare Workers*, más el permiso *Account → D1 → Edit*. Limita los recursos de cuenta a la cuenta de Ordinaly y los de zona a `ordinaly.ai`. Guárdalo como secret `CLOUDFLARE_API_TOKEN` en GitHub, junto con `CLOUDFLARE_ACCOUNT_ID` (está en la barra lateral de *Workers & Pages*).
+2. Da de alta el resto de secrets y variables de GitHub ([5.4.3](#543-variables-de-entorno)).
+3. Lanza el workflow *Deploy frontend*: el primer despliegue crea el Worker.
+4. Da de alta las variables de runtime en el Worker y vuelve a lanzar el workflow.
+5. Prueba en `https://ordinaly.<subdominio-de-la-cuenta>.workers.dev`. Ahí el login y los formularios que llaman a Django fallan por CORS (el backend solo acepta `https://ordinaly.ai`); se prueban ya con el dominio.
+
+#### 5.4.5 Dominio y DNS
+
+El DNS de `ordinaly.ai` está en Cloudflare.
+
+- **`ordinaly.ai`:** es un *Custom domain* del Worker (*ordinaly → Settings → Domains & Routes*). Cloudflare gestiona el registro DNS y el certificado; no se edita a mano.
+- **`www.ordinaly.ai`:** la regla *Rules → Redirect Rules → "Redirect from www to root"* lo redirige con 301 a `https://ordinaly.ai/${1}`, conservando la query string. El registro DNS de `www` (`AAAA 100::`, con proxy) solo existe para que esa regla se ejecute; no apunta a ningún servidor.
+- **`api.ordinaly.ai`** apunta al VPS del backend. Los MX, TXT (SPF, DKIM, DMARC) y CAA son del correo de Google Workspace y de los certificados; no tienen que ver con la web.
 
 ---
 

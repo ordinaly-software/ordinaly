@@ -1,6 +1,5 @@
 import {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
-import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
  
 const isDev = process.env.NODE_ENV === 'development';
 const forceImageOptimization = process.env.NEXT_PUBLIC_LH === 'true';
@@ -27,7 +26,7 @@ const contentSecurityPolicy = [
   `img-src 'self' data: blob: https: ${cspApiOrigin}`,
   `media-src 'self' blob: https://cdn.sanity.io ${cspApiOrigin}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${cspApiOrigin} https://*.sanity.io https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.es https://*.clarity.ms https://c.bing.com${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' ${cspApiOrigin} https://*.sanity.io https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.googleadservices.com https://*.doubleclick.net https://pagead2.googlesyndication.com https://www.google.es https://*.clarity.ms https://c.bing.com${isDev ? ' ws: wss:' : ''}`,
   'frame-src https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://www.youtube-nocookie.com https://www.googletagmanager.com https://td.doubleclick.net',
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -252,7 +251,7 @@ const nextConfig: NextConfig = {
       { source: '/en/chatbots-personalizados-para-empresas', destination: '/en/agente-de-llamadas-ia', permanent: true },
       { source: '/automatizaciones-chatbots', destination: '/agente-de-llamadas-ia', permanent: true },
       { source: '/en/automatizaciones-chatbots', destination: '/en/agente-de-llamadas-ia', permanent: true },
-      // Legacy /services/[slug] paths (moved from netlify.toml)
+      // Legacy /services/[slug] paths
       { source: '/services/:slug', destination: '/:slug', permanent: true },
       { source: '/es/services/:slug', destination: '/:slug', permanent: true },
       { source: '/en/services/:slug', destination: '/en/:slug', permanent: true },
@@ -263,6 +262,3 @@ const nextConfig: NextConfig = {
  
 const withNextIntl = createNextIntlPlugin();
 export default withNextIntl(nextConfig);
-
-// Exposes Cloudflare bindings (R2, D1, Images...) to `next dev`.
-initOpenNextCloudflareForDev();

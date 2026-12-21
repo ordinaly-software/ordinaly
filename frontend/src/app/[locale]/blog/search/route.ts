@@ -1,6 +1,5 @@
 import {NextRequest, NextResponse} from 'next/server'
-import {client} from '@/lib/sanity'
-import {paginatedPosts, paginatedPostsAsc} from '@/lib/queries'
+import {fetchPostPage} from '@/lib/search-posts'
 
 const DEFAULT_PAGE_SIZE = 6;
 const MAX_PAGE_SIZE = 24;
@@ -8,7 +7,6 @@ const MAX_PAGE_SIZE = 24;
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const q = searchParams.get('q')
-  const tag = searchParams.get('tag')
   const cat = searchParams.get('category')
   const order = searchParams.get('order') === 'asc' ? 'asc' : 'desc'
   const pageParam = Number(searchParams.get('page') || '1')
@@ -21,15 +19,10 @@ export async function GET(req: NextRequest) {
   const offset = (page - 1) * pageSize
   const end = offset + pageSize
 
-  const params: Record<string, string | number> = {
-    offset,
-    end,
-    q: q ?? '',
-    tag: tag ?? '',
-    cat: cat ?? ''
-  }
-
-  const query = order === 'asc' ? paginatedPostsAsc : paginatedPosts
-  const { items, total } = await client.fetch(query, params, { next:{ revalidate: 60, tags:['blog'] } })
+  const { items, total } = await fetchPostPage(
+    'blog',
+    { q: q ?? '', cat, order, offset, end },
+    { next: { revalidate: 60, tags: ['blog'] } },
+  )
   return NextResponse.json({items, total, page, pageSize})
 }

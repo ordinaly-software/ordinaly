@@ -122,7 +122,8 @@ export function TestimonialsSection({
   t,
   titleTag = "h2",
   initialData = null,
-}: SectionProps & { titleTag?: "h2" | "h3"; initialData?: GoogleReviewsPayload | null }) {
+  hideLinks = false,
+}: SectionProps & { titleTag?: "h2" | "h3"; initialData?: GoogleReviewsPayload | null; hideLinks?: boolean }) {
   const tCommon = useTranslations("common");
   const sectionRef = useRef<HTMLElement | null>(null);
   const [googleData, setGoogleData] = useState<GoogleReviewsPayload | null>(initialData);
@@ -325,7 +326,7 @@ export function TestimonialsSection({
                   </div>
                 )}
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  {googleData?.googleMapsUrl && (
+                  {!hideLinks && googleData?.googleMapsUrl && (
                     <Button asChild size="sm" variant="outline" className="gap-2">
                       <a href={googleData.googleMapsUrl} target="_blank" rel="noreferrer">
                         <BadgeCheck className="h-4 w-4" />
@@ -333,7 +334,7 @@ export function TestimonialsSection({
                       </a>
                     </Button>
                   )}
-                  {googleData?.writeReviewUrl && (
+                  {!hideLinks && googleData?.writeReviewUrl && (
                     <Button asChild size="sm" className="gap-2">
                       <a href={googleData.writeReviewUrl} target="_blank" rel="noreferrer">
                         <GoogleIcon className="h-4 w-4" />

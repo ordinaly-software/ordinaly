@@ -320,16 +320,7 @@
   "whatsapp": {
     "openLine": "Talk to our team",
     "tooltip": "Need personalized commercial or technical help?",
-    "title": "Personalized assistance",
-    "description": "Connect with our commercial or technical specialists to co-design the ideal automation, pricing, and rollout plan for your business.",
-    "canHelpWith": "How can our specialists assist?",
-    "help1": "Service scoping and strategy",
-    "help2": "Budget, ROI, and pricing guidance",
-    "help3": "Implementation timelines",
-    "help4": "Technical clarifications",
-    "help5": "Custom proposals and SLAs",
-    "requestAssistance": "Request assistance",
-    "defaultWhatsAppMessage": "Hello, I would like to speak with Ordinaly's commercial or technical team."
+    "defaultWhatsAppMessage": "Hi, my name is [your name].\n\n- Company: [your company name]\n- Email: [your email]\n- I'd like to: [tell us about your case or what you want to automate]"
   },
   "signin": {
     "title": "Sign in to your Ordinaly account",
@@ -994,7 +985,7 @@
           "bullet2": "Google Analytics and Microsoft Clarity, for website usage analysis, including heatmaps and session recordings (only if you accept analytics cookies)",
           "bullet3": "Google reCAPTCHA, to protect the forms against spam",
           "bullet4": "Google Maps and YouTube, to display embedded maps and videos (only if you accept third-party content)",
-          "bullet5": "Netlify, for website hosting",
+          "bullet5": "Cloudflare, for website hosting and its content delivery network (CDN)",
           "bullet6": "Hostinger, for hosting the server, the database and the service files",
           "bullet7": "The site’s own email delivery service, for service messages (account verification, notices)",
           "bullet8": "Google Ads, to measure conversions from our advertising campaigns (advertising cookies are only set if you accept marketing cookies)",
@@ -1002,7 +993,7 @@
         },
         "internationalTransfers": {
           "title": "INTERNATIONAL TRANSFERS",
-          "p1": "Some of these providers, such as Google, Stripe, Netlify or Sanity, may process data outside the European Economic Area. In that case the safeguards provided by the GDPR apply, such as the standard contractual clauses approved by the European Commission."
+          "p1": "Some of these providers, such as Google, Stripe, Cloudflare or Sanity, may process data outside the European Economic Area. In that case the safeguards provided by the GDPR apply, such as the standard contractual clauses approved by the European Commission."
         },
         "dataRetention": {
           "title": "DATA RETENTION",

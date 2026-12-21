@@ -18,6 +18,8 @@ interface SearchFilterBarProps {
   filters: SearchFilterBarFilter[];
   className?: string;
   searchInputClassName?: string;
+  /** Extra controls rendered next to the filters. */
+  children?: React.ReactNode;
 }
 
 const DEFAULT_FILTER_MIN_WIDTH = "clamp(100px, calc(50vw - 48px), 200px)";
@@ -38,6 +40,7 @@ export function SearchFilterBar({
   filters,
   className = "",
   searchInputClassName = "focus:border-cobalt dark:focus:border-cobalt-light",
+  children,
 }: SearchFilterBarProps) {
   return (
     <div className={`w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl p-6 shadow-xl ${className}`}>
@@ -74,6 +77,7 @@ export function SearchFilterBar({
               />
             );
           })}
+          {children}
         </div>
       </div>
     </div>

@@ -236,18 +236,32 @@ export default function BlogClient({
           onSearchChange={handleSearchChange}
           searchPlaceholder={t('searchPlaceholder', { default: 'Search blog posts...' })}
           searchInputClassName="focus:border-clay dark:focus:border-clay"
-          filters={[
-            {
-              options: [
-                { value: 'desc', label: t('sort.newest', { default: 'Newest first' }) },
-                { value: 'asc', label: t('sort.oldest', { default: 'Oldest first' }) },
-              ],
-              value: order,
-              onChange: (value) => handleOrderChange(value as 'asc' | 'desc'),
-              placeholder: t('sort.label', { default: 'Sort by date' }),
-            },
-          ]}
-        />
+          filters={[]}
+        >
+          <div
+            role="group"
+            aria-label={t('sort.label', { default: 'Sort by date' })}
+            className="flex h-12 w-full gap-1 rounded-lg border border-gray-300 bg-white p-1 dark:border-gray-600 dark:bg-gray-700 lg:w-auto"
+          >
+            {(['desc', 'asc'] as const).map(value => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={order === value}
+                onClick={() => order !== value && handleOrderChange(value)}
+                className={`flex-1 whitespace-nowrap rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay ${
+                  order === value
+                    ? 'bg-slate-dark text-ivory-light dark:bg-ivory-light dark:text-slate-dark'
+                    : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600'
+                }`}
+              >
+                {value === 'desc'
+                  ? t('sort.newest', { default: 'Newest first' })
+                  : t('sort.oldest', { default: 'Oldest first' })}
+              </button>
+            ))}
+          </div>
+        </SearchFilterBar>
       </Banner>
 
       {isBaseState && (

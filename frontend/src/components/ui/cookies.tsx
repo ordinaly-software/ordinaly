@@ -73,6 +73,8 @@ const CookieConsent = () => {
         if (storedPreferences) {
           const sanitizedPreferences = { ...storedPreferences, functional: true };
           setCookiePreferences(prev => ({ ...prev, ...sanitizedPreferences }));
+          // A choice changed (or withdrawn) in another tab must reach this tab's tags too.
+          applyConsentMode();
         }
       }
     };
